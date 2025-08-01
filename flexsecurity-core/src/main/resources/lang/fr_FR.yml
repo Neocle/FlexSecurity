@@ -1,0 +1,247 @@
+plugin-prefix: "<dark_gray>[<green>FlexSecurity<dark_gray>]"
+code-sent-message: "<gray>Un code 2FA a été envoyé sur votre Discord. Utilisez <green><bold>/2fa <code></bold><gray> pour continuer."
+
+commands:
+  player-not-found: "<red>Joueur introuvable !"
+  console-only: "<red>Cette commande ne peut être exécutée que depuis la console !"
+  player-only: "<red>Cette commande ne peut être exécutée que par un joueur !"
+  no-permission: "<red>Vous n'avez pas la permission d'utiliser cette commande !"
+  error: "<red>Une erreur est survenue lors du traitement de votre requête !"
+  success: "<green>Opération réussie !"
+
+  force-verify:
+    usage: "<gray>Utilisation : <green>/forceverify <Nom du joueur / UUID> <ID Discord>"
+    success: "<gray>Utilisateur vérifié avec succès : <green>{player}<gray> avec l'ID Discord : <green>{discord_id}"
+    already-verified: "<gray>L'utilisateur avec l'ID Discord : <green>{discord_id}<gray> est déjà vérifié avec un autre code."
+    failed: "<gray>Échec de la vérification de l'utilisateur : <green>{player}<gray> avec l'ID Discord : <green>{discord_id}"
+    no-permission: "<red>Vous n'avez pas la permission d'utiliser cette commande !"
+
+  verify:
+    usage: "<gray>Utilisation : <green>/verify <code>"
+    success: "<gray>Vérification réussie !"
+    invalid-code: "<red>Code invalide !"
+    already-verified: "<gray>Vous êtes déjà vérifié."
+    code-not-found: "<red>Code de vérification introuvable !"
+
+  unverify:
+    usage: "<gray>Utilisation : <green>/unverify <Nom du joueur / UUID / ID Discord>"
+    success: "<gray>Utilisateur dévérifié avec succès : <green>{player}"
+    failed: "<gray>Échec de la suppression de la vérification de l'utilisateur : <red>{identifier}"
+    no-permission: "<red>Vous n'avez pas la permission d'utiliser cette commande !"
+
+  two-fa:
+    usage: "<gray>Utilisation : <green>/2fa <code> <gray>ou <green>/2fa <gray>pour les infos de session"
+    success: "<green>Authentification 2FA réussie ! Vous n'êtes plus gelé."
+    invalid-code: "<red>Code 2FA invalide."
+    kick-message: "<red>Votre code 2FA a expiré. Veuillez vous reconnecter et réessayer."
+    already-authenticated: "<gray>Vous êtes déjà authentifié pour cette session."
+
+    session-info: |-
+      <dark_gray>─────────────────────────────────
+      <dark_gray>│ <green>       Informations de session 2FA      
+      <dark_gray>─────────────────────────────────
+      <dark_gray>│ <gray>Statut : {status_text}
+      {session_details}
+      <dark_gray>│ <gray>Discord vérifié : {discord_status}
+      <dark_gray>│ <gray>Rôle 2FA requis : {role_status}
+      <dark_gray>─────────────────────────────────
+      {instructions}
+      <dark_gray>─────────────────────────────────
+
+    templates:
+      status-authenticated: "<green>✓ Authentifié"
+      status-not-authenticated: "<red>✗ Non authentifié"
+
+      session-details-authenticated: |-
+        <dark_gray>│ <gray>Session démarrée : <aqua>{timestamp}
+        <dark_gray>│ <gray>Temps restant : <yellow>{hours}h {minutes}m
+
+      session-details-frozen: |-
+        <dark_gray>│ <gray>État du joueur : <yellow>Gelé
+        {pending_code_line}
+
+      session-details-not-frozen: |-
+        {pending_code_line}
+
+      pending-code-yes: "<dark_gray>│ <gray>Code en attente : <yellow>Oui (Voir Discord)"
+      pending-code-none: "<dark_gray>│ <gray>Code en attente : <gray>Aucun"
+
+      discord-verified: "<green>✓ Oui"
+      discord-not-verified: "<red>✗ Non"
+
+      role-has: "<green>✓ Oui"
+      role-missing: "<red>✗ Non"
+
+      instructions-authenticated: |-
+        <dark_gray>│ <green>Vous êtes authentifié et non gelé !
+        <dark_gray>│ <gray>La session expire toutes les <yellow>3 heures
+
+      instructions-not-authenticated: |-
+        <dark_gray>│ <gray>Pour vous authentifier, utilisez : <green>/2fa <code>
+        <dark_gray>│ <gray>Récupérez votre code dans les messages privés Discord
+
+slash-commands:
+  no-permission: "Vous n'avez pas la permission d'utiliser cette commande."
+  panel:
+    success: "Embed de vérification envoyé avec succès !"
+    permission-check-failed: "Échec de la vérification du statut administrateur pour l'utilisateur : {user_id}"
+  whois:
+    not-verified-fallback: "Cet utilisateur n'est pas vérifié et n'est lié à aucun joueur Minecraft."
+
+freeze:
+  cannot-move: "<red>Vous ne pouvez pas bouger tant que vous n'avez pas complété la 2FA."
+  cannot-place: "<red>Vous ne pouvez pas poser de blocs tant que vous n'avez pas complété la 2FA."
+  cannot-break: "<red>Vous ne pouvez pas casser de blocs tant que vous n'avez pas complété la 2FA."
+  cannot-command: "<red>Vous ne pouvez pas utiliser de commande tant que vous êtes gelé."
+
+# System and initialization messages
+system:
+  data-directory-created: "Dossier de données FlexSecurity créé : {path}"
+  initialization-starting: "Initialisation de FlexSecurity en cours..."
+  initialization-success: "Plugin FlexSecurity activé avec succès !"
+  initialization-failed: "Échec de l'initialisation du plugin FlexSecurity !"
+  initialization-exception: "Exception lors de l'initialisation de FlexSecurity : {message}"
+  shutdown-starting: "Arrêt de FlexSecurity en cours..."
+  shutdown-success: "FlexSecurity a été arrêté avec succès !"
+
+  bukkit:
+    proxy-mode: "Mode proxy activé (derrière BungeeCord/Velocity)"
+    standalone-mode: "Mode autonome activé"
+    proxy-mode-initialized: "Mode proxy de FlexSecurity initialisé avec succès !"
+    standalone-initialization-failed: "Échec de l'initialisation en mode autonome de FlexSecurity !"
+    spigot-config-loaded: "spigot.yml chargé - BungeeCord : {bungeecord}"
+    paper-config-loaded: "{filename} chargé - Velocity : {velocity}"
+    proxy-detection-complete: "Détection proxy terminée : BungeeCord={bungeecord}, Velocity={velocity}, ProxyMode={proxy_mode}"
+    proxy-detection-failed: "Échec de la détection du mode proxy : {message}"
+    data-directory-creation-failed: "Échec de la création du dossier de données : {message}"
+    components-initialization-failed: "Échec de l'initialisation des composants de FlexSecurity : {message}"
+
+  language:
+    loading: "Chargement du fichier de langue : {lang}..."
+
+  database:
+    h2-download-failed: "Échec du téléchargement de la base H2, le plugin sera désactivé !"
+    h2-driver-load-failed: "Échec du chargement du pilote H2, le plugin sera désactivé !"
+
+    manager:
+      initialized-success: "Gestionnaire de base de données initialisé avec succès"
+      initialization-failed: "Échec de l'initialisation du gestionnaire de base de données : {message}"
+      connection-closed: "Connexion à la base de données fermée"
+      connection-close-failed: "Échec de la fermeture de la connexion à la base : {message}"
+
+    connection:
+      connected-success: "Connexion réussie à la base H2 à : {path}"
+      connection-failed: "Échec de la connexion à la base H2 : {message}"
+      tables-created-success: "Tables de base de données créées avec succès"
+      tables-creation-failed: "Échec de la création des tables : {message}"
+
+    dao:
+      user:
+        create-failed: "Échec de la création de l'utilisateur : {message}"
+        find-by-uuid-failed: "Échec de la recherche de l'utilisateur via UUID : {message}"
+        find-by-discord-id-failed: "Échec de la recherche de l'utilisateur via ID Discord : {message}"
+        find-by-id-failed: "Échec de la recherche de l'utilisateur par ID : {message}"
+        update-uuid-failed: "Échec de la mise à jour du UUID joueur : {message}"
+        update-discord-id-failed: "Échec de la mise à jour de l'ID Discord : {message}"
+        delete-failed: "Échec de la suppression de l'utilisateur : {message}"
+        delete-by-identifier-failed: "Échec de la suppression de l'utilisateur via identifiant : {message}"
+
+      verification-codes:
+        store-failed: "Échec de l'enregistrement du code de vérification : {message}"
+        validate-failed: "Échec de la validation du code de vérification : {message}"
+        mark-used-failed: "Échec du marquage du code comme utilisé : {message}"
+        associate-with-player-failed: "Échec de l'association du code avec le joueur : {message}"
+        get-discord-id-by-code-failed: "Échec de la récupération de l'ID Discord par code : {message}"
+        get-current-code-failed: "Échec de la récupération du code actuel de l'utilisateur : {message}"
+        get-code-for-player-failed: "Échec de la récupération du code du joueur : {message}"
+        get-uuid-by-code-failed: "Échec de la récupération du UUID par code : {message}"
+        check-user-used-code-failed: "Échec de la vérification si l'utilisateur a utilisé le code : {message}"
+        check-verified-failed: "Échec de la vérification du code : {message}"
+        check-associated-failed: "Échec de la vérification de l'association du code : {message}"
+        mark-expired-failed: "Échec du marquage des codes expirés : {message}"
+        delete-old-expired-failed: "Échec de la suppression des anciens codes expirés : {message}"
+
+      twofa-codes:
+        user-not-found: "Utilisateur introuvable pour UUID : {uuid}"
+        store-failed: "Échec de l'enregistrement du code 2FA : {message}"
+        validate-failed: "Échec de la validation du code 2FA : {message}"
+        remove-failed: "Échec de la suppression du code 2FA : {message}"
+        mark-used-failed: "Échec du marquage du code 2FA comme utilisé : {message}"
+        get-code-failed: "Échec de la récupération du code 2FA : {message}"
+        get-expired-players-failed: "Échec de la récupération des joueurs avec code 2FA expiré : {message}"
+        mark-expired-failed: "Échec du marquage des codes 2FA expirés : {message}"
+        delete-old-expired-failed: "Échec de la suppression des anciens codes 2FA expirés : {message}"
+
+      twofa-sessions:
+        user-not-found: "Utilisateur introuvable pour UUID : {uuid}"
+        delete-existing-failed: "Échec de la suppression des sessions 2FA existantes : {message}"
+        create-failed: "Échec de la création de la session 2FA : {message}"
+        check-validity-failed: "Échec de la vérification de validité de la session : {message}"
+        check-validity-by-token-failed: "Échec de la vérification par jeton de la session : {message}"
+        update-activity-failed: "Échec de la mise à jour de l'activité de session : {message}"
+        remove-expired-failed: "Échec de la suppression des sessions expirées : {message}"
+        remove-session-failed: "Échec de la suppression de la session : {message}"
+        remove-by-token-failed: "Échec de la suppression de session par jeton : {message}"
+        get-info-failed: "Échec de la récupération des infos de session : {message}"
+        get-uuid-by-token-failed: "Échec de la récupération du UUID par jeton : {message}"
+
+  discord:
+    bot-logged-in: "Bot de vérification connecté en tant que : {tag}"
+    jda-initialized: "Instance JDA initialisée avec succès."
+    jda-initialization-failed: "Échec de l'initialisation de l'instance JDA."
+    slash-commands-registered: "Commandes slash enregistrées avec succès."
+    slash-commands-failed: "Échec de l'enregistrement des commandes slash."
+    validation-code-message: "Votre code de validation est : **{code}**. Il expirera dans **{duration}**."
+    twofa-code-message: "Votre code 2FA est : **{code}**. Il expirera dans **{duration}** !"
+    discord-user-not-found: "Impossible d'envoyer le code 2FA : utilisateur Discord introuvable."
+    bot-shutting-down: "Arrêt du Bot de vérification..."
+    bot-shutdown-success: "Bot de vérification arrêté avec succès."
+    bot-shutdown-interrupted: "Arrêt interrompu : {message}"
+    jda-already-null: "L'instance JDA était déjà nulle ou non initialisée."
+
+    role-manager:
+      jda-not-initialized: "L'instance JDA n'est pas initialisée."
+      no-discord-user-for-code: "Aucun utilisateur Discord trouvé pour le code : {code}"
+      guild-not-found: "Serveur avec l'ID {guild_id} introuvable."
+      role-not-found: "Rôle avec l'ID {role_id} introuvable."
+      role-assign-failed: "Échec de l'attribution du rôle à l'utilisateur {user_id}"
+      role-remove-failed: "Échec du retrait du rôle de l'utilisateur {user_id}"
+      member-retrieve-failed: "Échec de la récupération du membre {user_id}"
+      guild-not-found-for-id: "Serveur introuvable pour l'ID : {guild_id}"
+      member-not-found-for-id: "Membre introuvable pour l'ID : {user_id}"
+
+    attachment:
+      file-not-found: "Fichier de pièce jointe introuvable : {path}"
+      file-path-resolve-failed: "Échec de la résolution du chemin du fichier : {path}"
+
+    embed:
+      timestamp-parsing-failed: "Échec de l'analyse du timestamp : {timestamp}"
+
+    activity:
+      failed: "Échec lors de la définition de l'activité du bot : {message}"
+
+  webhook:
+    invalid-hex-color: "Code couleur hexadécimal invalide : {color}"
+    invalid-content-or-embeds: "Définissez un contenu ou ajoutez au moins un objet Embed"
+    malformed-url: "URL du webhook malformée : {url}"
+    http-error: "Le serveur a retourné le code HTTP : {code} pour l'URL : {url}"
+    error-response: "Réponse d'erreur : {response}"
+
+  duration:
+    invalid: "Durée invalide"
+    units:
+      second: "seconde"
+      seconds: "secondes"
+      minute: "minute"
+      minutes: "minutes"
+      hour: "heure"
+      hours: "heures"
+      day: "jour"
+      days: "jours"
+      week: "semaine"
+      weeks: "semaines"
+      month: "mois"
+      months: "mois"
+      year: "an"
+      years: "ans"
+

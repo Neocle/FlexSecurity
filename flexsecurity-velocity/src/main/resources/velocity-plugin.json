@@ -1,0 +1,8 @@
+{
+  "id": "flexsecurity",
+  "name": "FlexSecurity",
+  "version": "1.0.0-SNAPSHOT",
+  "description": "A 2FA/Discord Verification plugin",
+  "authors": ["Neocle"],
+  "main": "fr.neocle.flexsecurity.velocity.FlexSecurityVelocity"
+}

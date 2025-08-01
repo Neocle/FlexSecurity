@@ -1,0 +1,94 @@
+language: "en_US"
+
+discord-bot:
+    token: "YOUR_TOKEN_HERE"
+    guild-id: 12345678910111213
+    verified-role-id: 12345678910111213
+    2fa-required-role-id: 12345678910111213
+    admin-role-id: 12345678910111213
+    activity:
+        type: "watching"
+        text: "players verify"
+
+2fa:
+    enabled: true
+    codes-expiry-time: "3m"
+    sessions-expiry-time: "3h"
+
+verification:
+    codes-expiry-time: "15m"
+    panel-command: "panel"
+    attachment: "images/AloraMC_Discord_Verification_Code.png"
+    embed:
+        title: ""
+        description: |
+            ## <:AMC_book:1240407355791773827> Verify with AloraMC
+            Welcome to the AloraMC Discord my friend! Before you can explore our Discord, you must verify your Discord account with Minecraft. This is so we know that you are a real person, but also that your identity in AloraMC is correctly reflected over here!
+
+            > <:AMC_Exclaimation:1240431738682081300> If you have purchased rank(s), after verification, they will be reflected in this Discord server, so you're always walking around in style!
+
+            ### __Instructions__
+            1. Press the button below and copy the 6 digits code it gives you
+            2. Join our server via the IP **play.aloramc.com**
+            2. In any server, type **/verify <code>**
+            4. And huzzah, you are now verified!
+        url: ""
+        color: "#02AA5A"
+        timestamp: true
+        image: ""
+        footer:
+            text: "AloraMC"
+            icon_url: "https://media.discordapp.net/attachments/1025459729155244173/1231589647738474579/aloramcsymbol.png?ex=664602bd&is=6644b13d&hm=89243e5912de60375d8a09167c16579c9d12e07eceee61b1676424f31748ef6a&=&format=webp&quality=lossless&width=671&height=671"
+        thumbnail: ""
+        author:
+            name: ""
+            url: ""
+            icon_url: ""
+        fields: []
+        button:
+            text: "Verify"
+            style: "success"
+
+slash-commands:
+    who-is:
+        enabled: true
+        command: "whois"
+        embed:
+            title: "🧑‍💻 Linked Minecraft Account"
+            description: "This Discord user is verified and linked to the Minecraft account **{minecraft_username}**."
+            url: ""
+            color: "#57F287"
+            footer:
+                text: "FlexSecurity"
+                icon_url: ""
+            author:
+                name: ""
+                url: ""
+                icon_url: ""
+            thumbnail: "{user_avatar}"
+            image: ""
+            timestamp: true
+            fields: []
+
+    unverify:
+        enabled: true
+        command: "unverify"
+        embed:
+            title: ""
+            description: "You successfully unverified your account !"
+            url: ""
+            color: "#FF2E2E"
+            footer:
+                text: "FlexSecurity"
+                icon_url: ""
+            author:
+                name: ""
+                url: ""
+                icon_url: ""
+            thumbnail: ""
+            image: ""
+            timestamp: true
+            fields: [ ]
+
+hooks:
+    discordsrv: true

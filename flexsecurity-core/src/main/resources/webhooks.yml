@@ -1,0 +1,96 @@
+verify:
+  url: "YOUR_WEBHOOK_URL_HERE"
+  username: "FlexSecurity"
+  avatar-url: "https://i.imgur.com/GMilyFI.png"
+  embed:
+    title: "Player Verified"
+    description: |
+      >>> **In-game Name:** {player}
+      **Verification Code:** {code}
+      **Discord User:** {discord_user}
+    url: ""
+    color: "#77f358"
+    footer:
+      text: ""
+      icon_url: ""
+    author:
+      name: ""
+      url: ""
+      icon_url: ""
+    thumbnail: ""
+    image: ""
+    timestamp: false
+    fields: []
+
+unverify:
+  url: "YOUR_WEBHOOK_URL_HERE"
+  username: "FlexSecurity"
+  avatar-url: "https://i.imgur.com/RamVEvI.png"
+  embed:
+    title: "Player Unverified"
+    description: |
+      >>> **Unverified by:** {source}
+      **In-game Name:** {player}
+      **Discord User:** {discord_user}
+    url: ""
+    color: "#fa3232"
+    footer:
+      text: ""
+      icon_url: ""
+    author:
+      name: ""
+      url: ""
+      icon_url: ""
+    thumbnail: ""
+    image: ""
+    timestamp: false
+    fields: []
+
+force-verify:
+  url: "YOUR_WEBHOOK_URL_HERE"
+  username: "FlexSecurity"
+  avatar-url: "https://i.imgur.com/rV8akjg.png"
+  embed:
+    title: "Player Force Verified"
+    description: |
+      >>> **Verified by:** {source}
+      **In-game Name:** {player}
+      **Discord User:** <@{discord_id}>
+    url: ""
+    color: "#f3c858"
+    footer:
+      text: ""
+      icon_url: ""
+    author:
+      name: ""
+      url: ""
+      icon_url: ""
+    thumbnail: ""
+    image: ""
+    timestamp: false
+    fields: []
+
+two-fa:
+  url: "YOUR_WEBHOOK_URL_HERE"
+  username: "FlexSecurity"
+  avatar-url: "https://i.imgur.com/6eAuOKG.png"
+  embed:
+    title: "Staff Authenticated Successfully"
+    description: |
+      >>> **2FA Code:** {code}
+      **In-game Name:** {player}
+      **Discord User:** {discord_user}
+      **Session Expiration:** <t:{timestamp}:f>
+    url: ""
+    color: "#77f358"
+    footer:
+      text: ""
+      icon_url: ""
+    author:
+      name: ""
+      url: ""
+      icon_url: ""
+    thumbnail: ""
+    image: ""
+    timestamp: false
+    fields: []

@@ -1,0 +1,7 @@
+name: FlexSecurity
+version: 1.0.0
+main: fr.neocle.flexsecurity.bungee.FlexSecurityBungee
+author: Neocle
+description: Advanced verification and 2FA system for BungeeCord
+depends: []
+softDepends: []

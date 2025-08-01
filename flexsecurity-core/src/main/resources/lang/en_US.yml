@@ -1,0 +1,295 @@
+plugin-prefix: "<dark_gray>[<green>FlexSecurity<dark_gray>]"
+code-sent-message: "<gray>A 2FA code has been sent to your Discord. Use <green><bold>/2fa <code></bold><gray> to proceed."
+
+commands:
+  # General command messages
+  player-not-found: "<red>Player not found!"
+  console-only: "<red>This command can only be executed by console!"
+  player-only: "<red>This command can only be executed by a player!"
+  no-permission: "<red>You don't have permission to use this command!"
+  error: "<red>An error occurred while processing your request!"
+  success: "<green>Operation completed successfully!"
+
+  force-verify:
+    usage: "<gray>Usage: <green>/forceverify <Player Name / UUID> <Discord User ID>"
+    success: "<gray>Successfully force verified the user: <green>{player}<gray> with Discord ID: <green>{discord_id}"
+    already-verified: "<gray>User with Discord ID: <green>{discord_id}<gray> is already verified with another code."
+    failed: "<gray>Failed to force verify the user: <green>{player}<gray> with Discord ID: <green>{discord_id}"
+    no-permission: "<red>You don't have permission to use this command!"
+
+  verify:
+    usage: "<gray>Usage: <green>/verify <code>"
+    success: "<gray>Verified successfully!"
+    invalid-code: "<red>Invalid code!"
+    already-verified: "<gray>You are already verified."
+    code-not-found: "<red>Verification code not found!"
+
+  unverify:
+    usage: "<gray>Usage: <green>/unverify <Player Name / UUID / Discord User ID>"
+    success: "<gray>Successfully unverified the user: <green>{player}"
+    failed: "<gray>Failed to unverify the user: <red>{identifier}"
+    no-permission: "<red>You don't have permission to use this command!"
+
+  two-fa:
+    usage: "<gray>Usage: <green>/2fa <code> <gray>or <green>/2fa <gray>for session info"
+    success: "<green>2FA authentication successful! You are now unfrozen."
+    invalid-code: "<red>Invalid 2FA code."
+    kick-message: "<red>Your 2FA code has expired. Please rejoin and try again."
+    already-authenticated: "<gray>You are already authenticated for this session."
+
+    # Complete multiline session info message with all content
+    session-info: |-
+      <dark_gray>─────────────────────────────────
+      <dark_gray>│ <green>       2FA Session Information      
+      <dark_gray>─────────────────────────────────
+      <dark_gray>│ <gray>Status: {status_text}
+      {session_details}
+      <dark_gray>│ <gray>Discord Verified: {discord_status}
+      <dark_gray>│ <gray>2FA Required Role: {role_status}
+      <dark_gray>─────────────────────────────────
+      {instructions}
+      <dark_gray>─────────────────────────────────
+
+    # Templates for different status states
+    templates:
+      # Status text options
+      status-authenticated: "<green>✓ Authenticated"
+      status-not-authenticated: "<red>✗ Not Authenticated"
+
+      # Session details for authenticated users
+      session-details-authenticated: |-
+        <dark_gray>│ <gray>Session Started: <aqua>{timestamp}
+        <dark_gray>│ <gray>Time Remaining: <yellow>{hours}h {minutes}m
+
+      # Session details for non-authenticated users (frozen state)
+      session-details-frozen: |-
+        <dark_gray>│ <gray>Player State: <yellow>Frozen
+        {pending_code_line}
+
+      # Session details for non-authenticated users (not frozen)
+      session-details-not-frozen: |-
+        {pending_code_line}
+
+      # Pending code status options
+      pending-code-yes: "<dark_gray>│ <gray>Pending Code: <yellow>Yes (Check Discord)"
+      pending-code-none: "<dark_gray>│ <gray>Pending Code: <gray>None"
+
+      # Discord verification status options
+      discord-verified: "<green>✓ Yes"
+      discord-not-verified: "<red>✗ No"
+
+      # Role status options
+      role-has: "<green>✓ Yes"
+      role-missing: "<red>✗ No"
+
+      # Instructions for different states
+      instructions-authenticated: |-
+        <dark_gray>│ <green>You are authenticated and unfrozen!
+        <dark_gray>│ <gray>Session expires every <yellow>3 hours
+
+      instructions-not-authenticated: |-
+        <dark_gray>│ <gray>To authenticate, use: <green>/2fa <code>
+        <dark_gray>│ <gray>Get your code from Discord DM
+
+slash-commands:
+  no-permission: "You do not have permission to use this command."
+  panel:
+    success: "Verification embed sent successfully!"
+    permission-check-failed: "Failed to check admin status for user: {user_id}"
+  whois:
+    not-verified-fallback: "This user is not verified and not linked to a Minecraft user."
+
+freeze:
+  cannot-move: "<red>You cannot move until you complete 2FA."
+  cannot-place: "<red>You cannot place blocks until you complete 2FA."
+  cannot-break: "<red>You cannot break blocks until you complete 2FA."
+  cannot-command: "<red>You can't use this command while frozen."
+
+# System and initialization messages
+system:
+  data-directory-created: "Created FlexSecurity data directory: {path}"
+  initialization-starting: "Starting FlexSecurity initialization..."
+  initialization-success: "FlexSecurity plugin was successfully enabled!"
+  initialization-failed: "FlexSecurity plugin initialization failed!"
+  initialization-exception: "Exception during FlexSecurity initialization: {message}"
+  shutdown-starting: "Shutting down FlexSecurity..."
+  shutdown-success: "FlexSecurity has been shut down successfully!"
+
+  # Bukkit specific messages
+  bukkit:
+    proxy-mode: "Running in proxy mode (behind BungeeCord/Velocity)"
+    standalone-mode: "Running in standalone mode"
+    proxy-mode-initialized: "FlexSecurity proxy mode initialized successfully!"
+    standalone-initialization-failed: "FlexSecurity standalone initialization failed!"
+    spigot-config-loaded: "Loaded spigot.yml - BungeeCord: {bungeecord}"
+    paper-config-loaded: "Loaded {filename} - Velocity: {velocity}"
+    proxy-detection-complete: "Proxy detection complete: BungeeCord={bungeecord}, Velocity={velocity}, ProxyMode={proxy_mode}"
+    proxy-detection-failed: "Failed to detect proxy mode: {message}"
+    data-directory-creation-failed: "Failed to create data directory: {message}"
+    components-initialization-failed: "Failed to initialize FlexSecurity components: {message}"
+
+  # Language loading
+  language:
+    loading: "Loading language file: {lang}..."
+
+  # Database and dependencies
+  database:
+    h2-download-failed: "Failed to download H2 database, plugin will be disabled!"
+    h2-driver-load-failed: "Failed to load H2 driver, plugin will be disabled!"
+
+    # Database manager
+    manager:
+      initialized-success: "Database manager initialized successfully"
+      initialization-failed: "Failed to initialize database manager: {message}"
+      connection-closed: "Database connection closed"
+      connection-close-failed: "Failed to close database connection: {message}"
+
+    # Database connection
+    connection:
+      connected-success: "Successfully connected to H2 database at: {path}"
+      connection-failed: "Failed to connect to H2 database: {message}"
+      tables-created-success: "Database tables created successfully"
+      tables-creation-failed: "Failed to create tables: {message}"
+
+    # DAO operations
+    dao:
+      # UserDao
+      user:
+        create-failed: "Failed to create user: {message}"
+        find-by-uuid-failed: "Failed to find user by player UUID: {message}"
+        find-by-discord-id-failed: "Failed to find user by Discord ID: {message}"
+        find-by-id-failed: "Failed to find user by ID: {message}"
+        update-uuid-failed: "Failed to update player UUID: {message}"
+        update-discord-id-failed: "Failed to update Discord user ID: {message}"
+        delete-failed: "Failed to delete user: {message}"
+        delete-by-identifier-failed: "Failed to delete user by identifier: {message}"
+
+      # VerificationCodesDao
+      verification-codes:
+        store-failed: "Failed to store verification code: {message}"
+        validate-failed: "Failed to validate verification code: {message}"
+        mark-used-failed: "Failed to mark verification code as used: {message}"
+        associate-with-player-failed: "Failed to associate code with player: {message}"
+        get-discord-id-by-code-failed: "Failed to get Discord user ID by code: {message}"
+        get-current-code-failed: "Failed to get current code for user: {message}"
+        get-code-for-player-failed: "Failed to get code for player: {message}"
+        get-uuid-by-code-failed: "Failed to get player UUID by code: {message}"
+        check-user-used-code-failed: "Failed to check if user used code: {message}"
+        check-verified-failed: "Failed to check if code is verified: {message}"
+        check-associated-failed: "Failed to check if code is associated: {message}"
+        mark-expired-failed: "Failed to mark expired codes: {message}"
+        delete-old-expired-failed: "Failed to delete old expired codes: {message}"
+
+      # TwoFaCodesDao
+      twofa-codes:
+        user-not-found: "User not found for UUID: {uuid}"
+        store-failed: "Failed to store 2FA code: {message}"
+        validate-failed: "Failed to validate 2FA code: {message}"
+        remove-failed: "Failed to remove 2FA code: {message}"
+        mark-used-failed: "Failed to mark 2FA code as used: {message}"
+        get-code-failed: "Failed to get 2FA code for player: {message}"
+        get-expired-players-failed: "Failed to get expired 2FA players: {message}"
+        mark-expired-failed: "Failed to mark expired 2FA codes: {message}"
+        delete-old-expired-failed: "Failed to delete old expired 2FA codes: {message}"
+
+      # TwoFaSessionsDao
+      twofa-sessions:
+        user-not-found: "User not found for UUID: {uuid}"
+        delete-existing-failed: "Failed to delete existing 2FA sessions: {message}"
+        create-failed: "Failed to create 2FA session: {message}"
+        check-validity-failed: "Failed to check 2FA session validity: {message}"
+        check-validity-by-token-failed: "Failed to check 2FA session validity by token: {message}"
+        update-activity-failed: "Failed to update session activity: {message}"
+        remove-expired-failed: "Failed to remove expired 2FA sessions: {message}"
+        remove-session-failed: "Failed to remove 2FA session: {message}"
+        remove-by-token-failed: "Failed to remove 2FA session by token: {message}"
+        get-info-failed: "Failed to get 2FA session info: {message}"
+        get-uuid-by-token-failed: "Failed to get player UUID by session token: {message}"
+
+  # Dynamic class loader
+  classloader:
+    h2-driver-already-loaded: "H2 driver already loaded"
+    h2-driver-loaded-success: "Successfully loaded H2 driver from: {path}"
+    h2-driver-load-failed: "Failed to load H2 driver: {message}"
+    h2-driver-unloaded: "H2 driver unloaded"
+    h2-classloader-close-failed: "Failed to close H2 classloader: {message}"
+
+  # Dependency downloader
+  downloader:
+    libs-directory-created: "Created libs directory: {path}"
+    h2-already-exists-valid: "H2 database already exists and is valid"
+    h2-checksum-failed-redownloading: "H2 database checksum verification failed, re-downloading..."
+    h2-downloading-from: "Downloading H2 database from: {url}"
+    h2-download-failed: "Failed to download H2 database: {message}"
+    download-progress: "Download progress: {progress}%"
+    h2-download-success: "Successfully downloaded H2 database ({size})"
+    file-download-failed: "Failed to download file: {message}"
+    checksum-verification-failed: "Checksum verification failed:"
+    checksum-expected: "Expected: {expected}"
+    checksum-actual: "Actual:   {actual}"
+    checksum-verify-failed: "Failed to verify checksum: {message}"
+
+  # Discord bot
+  discord:
+    bot-logged-in: "Verification Bot logged in as: {tag}"
+    jda-initialized: "JDA instance initialized successfully."
+    jda-initialization-failed: "Failed to initialize JDA instance."
+    slash-commands-registered: "Slash commands registered successfully."
+    slash-commands-failed: "Failed to register slash commands."
+    validation-code-message: "Your validation code is: **{code}**. It will expire in **{duration}**."
+    twofa-code-message: "Your 2FA code is: **{code}**. It will expire in **{duration}**!"
+    discord-user-not-found: "Could not send 2FA code: Discord user not found."
+    bot-shutting-down: "Shutting down Verification Bot..."
+    bot-shutdown-success: "Verification Bot shut down successfully."
+    bot-shutdown-interrupted: "Shutdown interrupted: {message}"
+    jda-already-null: "JDA instance was already null or not initialized."
+
+    # Role manager
+    role-manager:
+      jda-not-initialized: "JDA instance is not initialized."
+      no-discord-user-for-code: "No Discord user found for code: {code}"
+      guild-not-found: "Guild with ID {guild_id} not found."
+      role-not-found: "Role with ID {role_id} not found."
+      role-assign-failed: "Failed to assign role to user {user_id}"
+      role-remove-failed: "Failed to remove role from user {user_id}"
+      member-retrieve-failed: "Failed to retrieve member {user_id}"
+      guild-not-found-for-id: "Guild not found for ID: {guild_id}"
+      member-not-found-for-id: "Member not found for ID: {user_id}"
+
+    # Attachment handler
+    attachment:
+      file-not-found: "Attachment file not found: {path}"
+      file-path-resolve-failed: "Failed to resolve attachment file path: {path}"
+
+    embed:
+      timestamp-parsing-failed: "Failed to parse timestamp: {timestamp}"
+
+    activity:
+      failed: "Failed to set bot activity: {message}"
+
+  # Webhook utilities
+  webhook:
+    invalid-hex-color: "Invalid hex color code: {color}"
+    invalid-content-or-embeds: "Set content or add at least one EmbedObject"
+    malformed-url: "Malformed webhook URL: {url}"
+    http-error: "Server returned HTTP code: {code} for URL: {url}"
+    error-response: "Error response: {response}"
+
+  # Duration utilities
+  duration:
+    invalid: "Invalid duration"
+    units:
+      second: "second"
+      seconds: "seconds"
+      minute: "minute"
+      minutes: "minutes"
+      hour: "hour"
+      hours: "hours"
+      day: "day"
+      days: "days"
+      week: "week"
+      weeks: "weeks"
+      month: "month"
+      months: "months"
+      year: "year"
+      years: "years"

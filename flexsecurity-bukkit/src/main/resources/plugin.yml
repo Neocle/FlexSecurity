@@ -1,0 +1,40 @@
+name: FlexSecurity
+version: 1.0.0
+main: fr.neocle.flexsecurity.bukkit.FlexSecurityBukkit
+author: Neocle
+description: Advanced verification and 2FA system for Bukkit/Paper
+api-version: 1.13
+depend: []
+softdepend: []
+
+commands:
+  verify:
+    description: Verify your Discord account
+    usage: /verify <code>
+  forceverify:
+    description: Force verify a player
+    usage: /forceverify <player> <discord_id>
+    permission: flexsecurity.verification.admin
+  unverify:
+    description: Unverify a player
+    usage: /unverify <player>
+    permission: flexsecurity.verification.admin
+  2fa:
+    description: Authenticate with 2FA
+    usage: /2fa <code>
+  freeze:
+    description: Freeze a player (proxy mode only)
+    usage: /freeze <player>
+    permission: flexsecurity.freeze
+  unfreeze:
+    description: Unfreeze a player (proxy mode only)
+    usage: /unfreeze <player>
+    permission: flexsecurity.freeze
+
+permissions:
+  flexsecurity.verification.admin:
+    description: Access to verification admin commands
+    default: op
+  flexsecurity.freeze:
+    description: Access to freeze/unfreeze commands
+    default: op
